@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 2: visual</title><link rel="icon" href="data:,">
+<style>
+:root{--ground:#061726;--text:#F6FAFD;--muted:#8EA3B3;--accent:#6FD8BE}
+html,body{margin:0;background:var(--ground);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+p{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+a{color:var(--accent)}
+pre{font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+</style></head>
+<body><main><p><a href="../">Materials</a> · corvid/reviews/round2-visual.md</p>
+<pre># Round 2: visual review (Corvid Labs, Research Scientist, Agent Evaluation)
+
+Sources: the three rendered PNGs, the posting, and the &quot;Application mechanism&quot; section of the packet. All parsing predictions below come from the images, not the PDF text layer.
+
+## Ranked problems (most damaging first)
+
+1. **The job header lines are hard to parse and hard to scan.** Each job is one bold, comma-separated line: &quot;Title, Employer (descriptor), [month] YYYY to [month] YYYY&quot;. The packet says dates and titles must be machine-readable.
+   - &quot;Research Lead, Measurement, Kestrel Media (streaming service)&quot; has a comma inside the title. A parser will likely split it as title &quot;Research Lead&quot; and employer &quot;Measurement&quot;.
+   - &quot;Independent Researcher&quot; has no employer, so the date string may end up in the employer field.
+   - &quot;Postdoctoral Fellow, Ridgeview University Decision Lab&quot; may be pulled into Education because of the word &quot;University&quot;.
+   - The parentheticals &quot;(streaming service)&quot; and &quot;(consumer delivery app)&quot; will probably end up in the employer names.
+   - Dates use &quot;to&quot; rather than a dash. They sit at the end of a line that wraps, so the end date can drop onto a second line (Kestrel, Parcel and the postdoc all wrap now). Once the months are filled, most of these lines should fit on one line, but the dates are still not right-aligned, so a reader cannot scan the timeline.
+   - **Fix:** put title, employer and dates in separate fields, for example &quot;Research Lead, Measurement&quot; on one line, then &quot;Kestrel Media | Mar 2022 – Jun 2024&quot;. Drop the parentheticals or move them into a bullet. Use a consistent &quot;Mon YYYY – Mon YYYY&quot; format.
+
+2. **Placeholders sit in fields the parser needs.** The email, phone and location (on both documents) and every start/end month are all still [ASK JORDAN]. If any survive into the upload, the portal record has no email or phone, and its dates are year-only or garbled. This is a hard blocker before submission, not a layout issue, but it is the one that would sink the application.
+
+3. **The posting&#x27;s must-haves are buried on page 2, and page 1 opens on the weakest entry.**
+   - The PhD (requirement 1) and Python (requirement 2) appear only at the bottom of page 2, in Education and Skills.
+   - The first entry under Experience is &quot;Independent Researcher&quot;, with one thin bullet (&quot;Self-funded independent research...&quot;).
+   - The strongest evidence for this role is Relay: validating LLM judges against 300 hand labels, with agreement differing by property. It sits mid-page under Projects.
+   - **Fix:** move Education (one line) up under the contact line, or add a short line covering the PhD and Python near the top. Fold the Relay bullets into the Independent Researcher entry, or put Projects first.
+
+4. **Projects entries look like jobs to a parser.** Relay and the &quot;Pricing-experiment rehearsal&quot; have bold, dated header lines in the same format as jobs. A parser will likely create two extra positions with &quot;Relay...&quot; and &quot;Pricing-experiment rehearsal (simulated)&quot; as job titles. Relay also overlaps in dates with Independent Researcher, which can count as double or overlapping employment. Non-standard headings also make sections harder to detect: use &quot;Publications&quot; rather than &quot;Papers&quot;, and merge the single-item &quot;Other work&quot; into Talks or Projects.
+
+5. **The heading hierarchy is weak.** The name stands out. Section headings are only slightly larger than the bold entry lines, so Experience, Projects and Papers do not separate clearly from the job lines under them. Title, employer and dates are all the same weight inside one bold run, so nothing distinguishes them. A rule under section headings, or more space above them, plus a regular-weight employer/date line, would fix this.
+
+6. **The publications don&#x27;t follow the usual format, and links are missing.**
+   - Jordan&#x27;s name is not bolded in author lists.
+   - The status words &quot;Published. First author.&quot; / &quot;Third of four authors.&quot; add clutter. Keep the role note only where it says something, like the measurement-model contribution.
+   - There are no DOIs or URLs. &quot;Posted on jordanhale.example&quot; is not a link.
+   - For a role that requires &quot;strong Python&quot;, the absence of a GitHub or code link is noticeable. If Relay code or the walkthrough is public, link it in the contact line.
+
+7. **Page 2 is about two-thirds empty, with no running header.** Only about 35% of page 2 is used, and there is no name or page number on it. Two pages is acceptable for a research scientist with publications, so the issue isn&#x27;t length. The issue is that the page-1 overflow happens to hold the must-haves (see 3). After reordering, either balance the two pages or tighten to about 1.5 pages. Add &quot;Jordan Hale – page 2&quot;.
+
+8. **Legibility is acceptable but dense.**
+   - Serif type at roughly 11 pt, with margins of about 0.9–1 in.
+   - Lines run long, about 95–105 characters, so both documents read as dense.
+   - Page 1 of the résumé is full to the bottom margin with little space between entries.
+   - There are short widows: &quot;decision.&quot;, &quot;session.&quot;, &quot;Published. First author.&quot;, the wrapped date fragments, and &quot;models.&quot; in the letter.
+   - Slightly wider margins or a shorter measure would help if the space freed in item 7 is used.
+
+9. **The cover letter is the right shape, with one heavy paragraph.** It reads as a letter: name and contact block, date, recipient, &quot;Re:&quot; line, salutation, six paragraphs, sign-off, and it fills about 80% of one page. Paragraph 2 (Relay) is about 11 lines now and will reach 12–13 once its placeholder is filled. It is the visual centre of the page and the hardest block to read. Splitting it (the judge validation, then the configuration error and the paper) would help. The other placeholder (paragraph 4) adds a line or two. The page still fits after both are filled.
+
+## By question
+
+**1. First scan.**
+- *Letter:* the eye goes to the name, then the dense Relay paragraph. The first paragraph names Corvid&#x27;s March blog post and the grader-versus-rater problem, which is the right hook for this team, and it&#x27;s visible at once.
+- *Résumé p1:* the eye goes to the name, then the bold job lines, which read as product-analytics and organizational-behaviour roles. LLM-judge validation only registers if the reader gets to Projects. PhD and Python don&#x27;t register at all. That is not what should register first for this role.
+- *Résumé p2:* the eye goes to the white space, then Education and Skills, which should have been seen first.
+
+**2. Hierarchy.** The name is clear. Section headings are only slightly differentiated from entry lines. Title, employer and dates are not distinguishable from each other. Body text and bullets are clean.
+
+**3. Legibility.** See items 7 and 8 above. Type size is fine, lines are long, and density is high on page 1 and low on page 2. The placeholders currently cause extra line wraps in four header lines.
+
+**4. Conventions.**
+- Section order is wrong for a research hire, which usually leads with education and research; see item 3.
+- Publications need the usual formatting and links; see item 6.
+- Two pages is acceptable.
+- The letter is conventional and appropriately short. The posting says the research team reads every letter, so its quality matters more than usual.
+
+**5. Applicant-tracking parsing (predicted from the images).**
+- *Name:* parsed correctly; it is the large first line.
+- *Contact:* a single line separated by pipes. Once filled, email and phone usually parse. &quot;jordanhale.example&quot; without https:// may not be recognised as a URL. If unfilled, contact is lost.
+- *Titles and employers:* see item 1. Misassignment is likely for Kestrel and Independent Researcher, and possible for the postdoc. Projects will likely become phantom jobs.
+- *Dates:* &quot;Month YYYY to Month YYYY&quot; usually parses, but year-only or placeholder months will not. Wrapped date lines risk losing the end date.
+- *Education:* &quot;PhD, Organizational Behavior, Ridgeview University, 2016&quot; and the BA line should parse into degree, field, school and year. The dissertation bullet may be dropped or appended.
+- *Skills:* the standard heading and comma list should parse well.
+- *Publications and talks:* typically kept as unstructured text or dropped. Low risk, but &quot;Papers&quot; may not be recognised as a section.
+- *Overall:* the layout is single-column, with no tables, columns or text boxes visible, which is the main thing working in favour of parsing. I can&#x27;t confirm from the images that the PDF has a real text layer or that its reading order matches what&#x27;s visible.
+</pre></main></body></html>

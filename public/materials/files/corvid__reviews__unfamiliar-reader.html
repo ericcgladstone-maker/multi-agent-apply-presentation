@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 1: unfamiliar reader</title><link rel="icon" href="data:,">
+<style>
+:root{--ground:#061726;--text:#F6FAFD;--muted:#8EA3B3;--accent:#6FD8BE}
+html,body{margin:0;background:var(--ground);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+p{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+a{color:var(--accent)}
+pre{font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+</style></head>
+<body><main><p><a href="../">Materials</a> · corvid/reviews/unfamiliar-reader.md</p>
+<pre># Unfamiliar-reader review: Corvid Labs, Research Scientist, Agent Evaluation
+
+Reader stance: a Corvid researcher who knows nothing about Jordan except the posting, the cover letter and the résumé. Findings are ranked by how much each would hurt the application.
+
+## What works
+
+The Relay judge-validation story is concrete and fits Corvid&#x27;s grader-trust problem. The letter says plainly what Jordan has not done (&quot;not multi-step computer-use trajectories&quot;, &quot;have not built reinforcement-learning environments&quot;). The two-question plan in paragraph 5 reads like someone who has done measurement work.
+
+## Ranked findings
+
+### 1. The opening claim about Corvid has no source (section 4)
+&gt; &quot;You have said in public that your automated graders and your human raters often disagree on long tasks, that most disagreements are cases where the agent reached the right end state by a route a person would reject, and that you do not know which side is in error.&quot;
+
+None of this is in the posting. The reader will ask where Corvid said it: a talk, a blog post, a paper? If the reader can&#x27;t place it, or doesn&#x27;t recognise the paraphrase, the letter starts with a claim about the reader&#x27;s own company that seems invented, and the rest of the letter is built on it. Name the source in a few words.
+
+### 2. Jordan&#x27;s own reference standard has no reliability figure, while the letter asks Corvid to measure exactly that (sections 4 and 1)
+&gt; &quot;a research assistant and I coded a set of messages by hand, and I compared the judges with that hand coding.&quot;
+&gt; &quot;I would measure how well raters agree with one another on the disputed trajectories&quot;
+
+The letter tells Corvid to check whether the human raters can serve as the reference. It never says whether Jordan checked that the two hand-coders agreed with each other. A careful reader will notice this gap in the main piece of evidence. The placeholder `[ASK JORDAN: did you measure agreement between yourself and the research assistant in Relay?]` sits on this exact gap. If it is dropped without an answer, the contradiction stays.
+
+### 3. The main story stops before it ends (section 1; placeholder needed)
+&gt; &quot;a single overall agreement figure would have hidden the property where the judge failed. [ASK JORDAN: what you did with the qualification codes ...]&quot;
+
+The reader learns the judge failed on qualifications but not what Jordan did about it. &quot;Determine when those graders can be trusted&quot; is a core duty in the posting, so the decision taken after the failure is the most relevant part. This placeholder must be filled. Cutting it leaves the paragraph unfinished.
+
+### 4. &quot;Agreed well&quot; and &quot;agreed poorly&quot; have no numbers (section 4)
+&gt; &quot;The judges agreed well on whether facts were dropped and poorly on whether qualifications were dropped.&quot;
+
+The posting asks for measurement experience, and the résumé lists &quot;inter-rater reliability&quot;. The letter gives no statistic (kappa, percent agreement) and no counts. The résumé&#x27;s &quot;300 messages&quot; does not appear in the letter. A measurement team will want at least one number for each property.
+
+### 5. The &quot;Strong Python&quot; requirement has almost no support (section 3)
+The only evidence is &quot;Python&quot; in the Skills list. Relay is described as &quot;set in code&quot;, without saying what language, how large it is, or whether Jordan wrote it alone. The posting lists Python as a requirement. One clause would cover it, for example &quot;Relay is N lines of Python I wrote&quot;, or a link to the code or to the &quot;Building an agent testbed&quot; walkthrough.
+
+### 6. The analogy assumes the answer the letter later says not to assume (section 4)
+&gt; &quot;The automated judge handled the blunt outcome ... and failed on the subtler one ... Your graders and raters split along a similar line, between the end state and the route.&quot;
+
+This lines Corvid&#x27;s graders up with Jordan&#x27;s failing judge, which implies the graders are the ones in error. The opening, though, says Corvid does not know which side is wrong, and paragraph 5 says to settle the reference &quot;and only then ask which disagreements are grader errors.&quot; A sharp reader will see the tension. Present the analogy as a hypothesis to test.
+
+### 7. &quot;Model-access route&quot; and &quot;hidden context&quot; are not explained (section 1)
+&gt; &quot;the model-access route was adding hidden context to every agent call, which would have contaminated every condition.&quot;
+
+The reader can&#x27;t tell what the route was (an API proxy, a wrapper, a provider default system prompt?), what the added context was, or how Jordan found it. Without that, it reads as a vague claim rather than a debugging skill. One clause of mechanism would make it count.
+
+### 8. The evidence for human-versus-agent studies is old and indirect (section 3)
+&gt; &quot;my experience with human participants comes from laboratory experiments on group decisions with student participants during my postdoc&quot;
+
+That work is from 2016 to 2018. Kestrel was survey work, Relay &quot;Used only with language-model agents, not with people&quot;, and the pricing rehearsal was &quot;simulated only&quot;. The letter is honest about this but never says how the experience carries over to comparing agents and humans on the same task. Posting duty 3 is answered weakly.
+
+### 9. &quot;A client&quot; conflicts with &quot;no employer&quot; (section 4)
+&gt; Résumé: &quot;Self-funded independent research, no employer.&quot;
+&gt; Résumé: &quot;rehearse the design of a tiered-pricing experiment before a client ran it.&quot;
+
+So is Jordan consulting? Who is the client, and was the work paid? The reader can&#x27;t tell. The project&#x27;s outcome is also missing: did the design detect the planted effect? This project is also the closest match to &quot;write up methods and findings for customers&quot;, and the letter never mentions it.
+
+### 10. Kestrel credit is unclear (section 2)
+&gt; &quot;Led a team of three researchers (direct reports).&quot; / &quot;Found that the main item ... tracked recent outages&quot;
+
+The letter&#x27;s &quot;I found ... I rebuilt&quot; reads as solo work, while the résumé shows a team of three. Was the finding Jordan&#x27;s own analysis or the team&#x27;s? &quot;Validated it against later cancellation&quot; also skips the method (did it predict cancellation? with what strength?).
+
+### 11. Terms an ML reader may misread (section 1)
+- &quot;code each message&quot; means &quot;label&quot; in the social-science sense. An ML reader may first read it as programming.
+- &quot;qualification&quot; means a hedge or caveat in the message. It could be read as a credential or condition. Gloss it once, for example &quot;qualifications (hedges and caveats)&quot;.
+- &quot;language-model judges&quot;: say whether this was one model or several and which ones, if that matters to the claim.
+
+### 12. Smaller questions about fit (section 3)
+- &quot;PhD, Organizational Behavior&quot;: the posting asks for &quot;a quantitative field&quot;. The résumé supports it (multilevel models, experiments), but nothing says so outright. A screener could stop at the degree title.
+- The Parcel experiment work (2018 to 2022, including &quot;first holdout process&quot;) is the longest stretch of experiment design, and the letter never connects it to the role.
+- Relay is a &quot;testbed&quot;, which is close to Corvid&#x27;s &quot;evaluation environments&quot;, but the drafts never make that link.
+- The Management Science paper (submitted July 2026) and the May 2025 talk are both cited, but the reader can&#x27;t tell whether the talk presented the same validation result.
+
+## Placeholders
+- The cover letter&#x27;s two `[ASK JORDAN]` notes in paragraphs 2 and 5 need answers, not deletion (findings 2 and 3).
+- The date and contact placeholders in the résumé are routine.
+</pre></main></body></html>

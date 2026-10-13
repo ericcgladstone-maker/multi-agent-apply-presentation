@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 2: role</title><link rel="icon" href="data:,">
+<style>
+:root{--ground:#061726;--text:#F6FAFD;--muted:#8EA3B3;--accent:#6FD8BE}
+html,body{margin:0;background:var(--ground);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+p{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+a{color:var(--accent)}
+pre{font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+</style></head>
+<body><main><p><a href="../">Materials</a> · corvid/reviews/round2-role.md</p>
+<pre># Round 2 role review: Corvid Labs, Research Scientist, Agent Evaluation
+
+Reviewer stance: Corvid&#x27;s head of research, reading the letter and résumé against our own blog post, paper, and talk.
+
+## 1. What Corvid is actually selecting for
+
+The problem is measurement validity, not environment engineering. Our scores drive customers&#x27; deployment decisions. On long tasks our graders disagree with people on about a third of trajectories, and we don&#x27;t know which side is wrong. Our human baseline is ten employees. Nobody on the team has a background in psychometrics or human-subjects research. We need someone who can tell whether a score means what we think it means: someone who can build a defensible human reference (raters, reliability, adjudication, a real baseline sample) and validate graders against it. Whether they can build RL environments is secondary. The posting lists it only as &quot;preferred.&quot;
+
+## 2. Does the package answer it?
+
+**Where it does:**
+- The Relay judge validation is the right kind of evidence. It checks judges against hand labels, breaks agreement down by property, and shows that one overall agreement figure hides the weak property. That is the reasoning we need.
+- The Kestrel survey rebuild maps directly onto our risk of &quot;measuring the wrong thing.&quot; Validating the measure against later cancellation is criterion validation against a downstream outcome, which is exactly our customer&#x27;s problem.
+- The proposed first step is right: decide whether the route is part of success before comparing graders and raters.
+- The candidate is honest about having no RL or training work. Because the letter puts the stronger fit first, that disclosure doesn&#x27;t sink it.
+
+**Where it misses or only gestures (ranked by how much it hurts):**
+1. **The two open placeholders carry the case.** If Jordan never measured agreement between Jordan and the RA, then the hand labels used as the &quot;reference&quot; in Relay were never shown to be reliable. Meanwhile the letter tells us to measure rater agreement first. A sharp reader will see that contradiction. Likewise, if the qualification labels were simply dropped after the judges did poorly, the story goes from &quot;found the weak property and handled it&quot; to &quot;found it and walked away.&quot; These two answers decide whether the Relay paragraph is strong or a liability.
+2. **No numbers.** &quot;Agreed well&quot; and &quot;poorly&quot; mean nothing to an evaluation specialist. We need kappa or percent agreement per property, and the n (the 300 appears in the résumé but not the letter). One figure per property would move this a lot.
+3. **The human baseline problem is ignored.** The posting asks for agent-versus-human studies, and our own paper names the ten-employee baseline as a limitation. Jordan ran a lab participant pool and laboratory experiments. That is the direct answer to this gap, but the letter only mentions it in the closing disclosure paragraph and never connects it to our baseline.
+4. **The most relevant credential isn&#x27;t used.** The invited talk &quot;When can a language-model judge be trusted?&quot; (May 2025) appears only in the résumé. It is nearly a restatement of our hiring brief.
+5. **The Kestrel link stops short.** The letter says Jordan rebuilt the measure and checked it against cancellations, but never draws the parallel: our per-family scores should be validated against whether deployed agents actually work. That is the strongest bridge in the package, and it&#x27;s left implicit.
+6. **The hidden-context anecdote** shows good pipeline hygiene, but it takes up space without connecting to graders. It would be stronger in one clause tied to environment contamination.
+
+## 3. Is the analogy sound, and is the approach credible?
+
+**The analogy is mostly sound and appropriately hedged.** &quot;Structure, not trajectories&quot; is the right caveat. One flaw: the letter maps &quot;blunt vs. subtle property&quot; onto &quot;end state vs. route,&quot; which implies our graders are weak on route the way Relay&#x27;s judges were weak on qualifications. Our blog points to something different. The graders may not be failing at route; they may not be scoring route at all, which is a construct mismatch, not a judge-accuracy problem. The letter&#x27;s own first step (&quot;settle whether the route is part of success&quot;) actually acknowledges this, so the analogy paragraph should match that framing instead of the judge-weakness framing.
+
+**The approach is credible, not naive, with three specific gaps an evaluation specialist would flag:**
+- **Selecting on the outcome.** &quot;Measure how well raters agree with one another on the disputed trajectories&quot; restricts reliability estimation to cases already selected for disagreement. That biases the estimate and misses cases where grader and rater agree for the wrong reason. The sample should cover both agreed and disputed trajectories, stratified by length.
+- **More than two error categories.** &quot;Grader errors and rater errors&quot; leaves out a third category: the task spec is ambiguous and neither side is wrong. Step one partly covers this, but the sorting step should name it.
+- **Length as a moderator.** Our disagreement appears above about ten steps. A plan that doesn&#x27;t model how agreement degrades with trajectory length (and where along the trajectory the disagreement originates) misses the most distinctive feature of our data.
+
+No adjudication protocol, rater guidelines, or rater-pool composition is mentioned. That&#x27;s acceptable in a letter, but expect to be asked about it.
+
+## 4. What a hiring manager would doubt, and first-interview questions
+
+**Doubts:** no ML publications or ML-venue track record; the main AI paper is unreviewed and at a management journal; two-plus years self-funded and independent; can&#x27;t build environments; Relay is text-only and on a small scale.
+
+**Likely questions:**
+1. What were the judge–human agreement numbers per property, and how many messages per property?
+2. Did you measure agreement between yourself and the RA? If not, why treat those labels as ground truth?
+3. What did you do about qualifications once the judge failed on them?
+4. Walk us through designing a rater study for our long-task disagreements. Who are the raters, how many, what instructions, how do you adjudicate?
+5. How would you replace or extend our ten-employee human baseline? What population, what sample size, how do you handle task familiarity?
+6. How would you validate a per-family score against real deployment outcomes? (Kestrel analogue.)
+7. How did you validate the Kestrel measure against cancellation, and what confounds did you rule out (for example, outages driving both)?
+8. How exactly did you detect the hidden context in the model route? Could similar leakage affect our environments?
+9. The pricing rehearsal had a &quot;client&quot; during a self-funded independent period. What was that arrangement?
+10. Why leave industry for independent work, and why join a 12-person startup now?
+11. How comfortable are you writing production-quality Python in an engineering-heavy team? Show us Relay code.
+
+## 5. Accuracy of statements about Corvid
+
+- &quot;March engineering blog post&quot;: correct (March 2026).
+- &quot;graders and human raters often disagree on long tasks&quot;: accurate but softer than the source. The post says &quot;about a third of trajectories.&quot; Quoting the figure would be more precise and shows close reading.
+- &quot;mostly where an agent reached the right end state by a route a person would reject&quot;: accurate.
+- &quot;you do not yet know which side is in error&quot;: slight paraphrase drift. The post says &quot;which disagreements are grader errors and which are rater errors,&quot; which is per-disagreement. &quot;Which side&quot; suggests one party is wholly wrong. Minor, but this reader will notice. Use the post&#x27;s wording.
+- &quot;head of research has described the main risk as a score that measures the wrong thing&quot;: a fair compression, not a misquote, and there are no quotation marks. It drops the &quot;customer deploying an agent&quot; part, which is the hook for the Kestrel criterion-validation point. Consider restoring it.
+- Nothing is misdated or invented.
+
+## 6. Overall
+
+**Likely advances to an interview.** The candidate&#x27;s measurement, reliability, and human-subjects background targets the exact gap our team and talk describe. This assumes the two placeholders come back with real agreement numbers and a real follow-up on qualifications. If they come back &quot;not measured&quot; and &quot;dropped,&quot; the Relay paragraph undercuts the pitch.
+</pre></main></body></html>

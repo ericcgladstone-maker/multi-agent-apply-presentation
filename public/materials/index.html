@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials | Multi-agent application walkthrough</title>
+<meta name="description" content="Source files, review prompts, decisions, and drafts from a recorded Claude Code walkthrough using a fictional candidate and employers.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Geist';font-weight:100 900;font-display:swap;src:url('../fonts/geist-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Geist Mono';font-weight:100 900;font-display:swap;src:url('../fonts/geist-mono-latin-wght-normal.woff2') format('woff2-variations')}
+:root{--ground:#061726;--panel:#0b2133;--line:#1d3a50;--text:#F6FAFD;--text-2:#C9D6E0;--muted:#8EA3B3;--accent:#6FD8BE;
+  --sans:'Geist',system-ui,-apple-system,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--text);font-family:var(--sans)}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.eyebrow a{color:var(--accent)}
+h1{font-weight:500;font-size:30px;line-height:1.2;margin:14px 0 18px}
+h2{font-weight:500;font-size:22px;margin:52px 0 12px}
+h3{font-weight:500;font-size:17px;margin:30px 0 8px;color:var(--text-2)}
+p,li{font-size:16px;line-height:1.6;color:var(--text-2);max-width:72ch}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line);color:var(--text-2)}
+thead th{border-top:0;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--panel)}
+tbody th{color:var(--text);font-weight:500;white-space:nowrap}
+td.q{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+ul{padding-left:20px}
+.path{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:6px}
+@media (max-width:600px){main{padding:28px 16px 60px} h1{font-size:25px} .path{display:block;margin:2px 0 0} tbody th{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow"><a href="../">Walkthrough</a> · Materials</p>
+<h1>Materials from the multi-agent application walkthrough</h1>
+<p>These are the input files and written outputs of the recorded demonstration. The candidate, Jordan Hale, and the employers are fictional. The displayed copies rename a university and a web address because their original fictional names matched a real institution and a live domain. The underlying session files are unchanged. Documents are shown as text. The PDFs are not reproduced.</p>
+
+<h2>The six reviewers</h2>
+<p>Each reviewer had a distinct task and a restricted set of sources. The roster lists what its prompt permitted it to open and the main sources it could not use. These exclusions are selected to explain the design, not to enumerate every other file in the project. The visual reviewer saw page images, not the draft PDFs or text files.</p>
+<div class="wrap"><table>
+<thead><tr><th>Reviewer</th><th>Round</th><th>Allowed sources</th><th>Key exclusions</th><th>Asked about</th></tr></thead>
+<tbody>
+<tr><th scope=row>Unfamiliar reader</th><td>1</td><td>Posting, first-draft letter and résumé</td><td>Candidate record, editorial brief, employer packet</td><td>What a reader without the background files cannot follow, attribute to Jordan, or connect to the role</td></tr>
+<tr><th scope=row>Factual</th><td>1</td><td>Candidate record, first-draft letter and résumé</td><td>Posting, employer packet, editorial brief</td><td>Materially misleading claims about Jordan&#x27;s roles, findings, credit, dates, or publication status</td></tr>
+<tr><th scope=row>Editorial</th><td>1</td><td>Writing preferences, first-draft text and PDFs</td><td>Candidate record, posting, employer packet</td><td>All ten writing rules, including scripted punctuation, vocabulary, font, color, date, and page-count checks</td></tr>
+<tr><th scope=row>Role</th><td>2</td><td>Posting, full employer packet, revision 1 drafts</td><td>Candidate record, editorial brief</td><td>Whether the research argument meets Corvid&#x27;s actual needs, including the grader analogy and proposed study</td></tr>
+<tr><th scope=row>Evidence selection</th><td>2</td><td>Candidate record, posting, full employer packet, revision 1 drafts</td><td>Editorial brief</td><td>Whether the strongest available record evidence was selected, placed prominently, or omitted</td></tr>
+<tr><th scope=row>Visual</th><td>2</td><td>Three page images, posting, employer packet&#x27;s application-mechanism section</td><td>Candidate record, draft text and PDFs, rest of employer packet</td><td>First scan, visual hierarchy, legibility, and parser-field errors predicted from page images</td></tr>
+</tbody></table></div>
+
+<h2>How the cover letter changed</h2>
+<p>These passages compare the first draft with the version given to Jordan at the handoff. Ellipses mark omitted words within quoted excerpts. The last column traces changes to reviewer findings or to Claude's own revision decisions. The handoff letter still contains two unanswered questions about the Relay evidence, and no reviewer checked that final version.</p>
+<div class="wrap"><table>
+<thead><tr><th>Passage</th><th>First draft</th><th>Handoff draft</th><th>What changed it</th></tr></thead>
+<tbody>
+<tr><th scope=row>Source of the opening claim</th><td class=q>You have said in public that your automated graders and your human raters often disagree on long tasks, ... and that you do not know which side is in error.</td><td class=q>In your March engineering blog post, you wrote that your automated graders and human raters often disagree on long tasks, ... and that you do not yet know which disagreements are grader errors and which are rater errors.</td><td>Unfamiliar reader (U1) identified the missing source. Role reviewer (R5a) noted that &quot;which side&quot; misrepresented Corvid&#x27;s per-disagreement uncertainty. Claude applied the changes in revisions 1 and 2.</td></tr>
+<tr><th scope=row>The analogy</th><td class=q>The parallel is in the structure. The automated judge handled the blunt outcome, whether the fact was kept, and failed on the subtler one, whether the qualification was kept. Your graders and raters split along a similar line, between the end state and the route.</td><td class=q>The parallel is partial. My judges scored qualifications unreliably, and some of your disagreements may be of that kind. Others may arise because a grader checks the end state and does not score the route at all.</td><td>Unfamiliar reader (U6) identified the implied assumption that Corvid&#x27;s graders were wrong. Role reviewer (R2) distinguished scoring a property unreliably from not scoring that property at all.</td></tr>
+<tr><th scope=row>The proposed approach</th><td class=q>I would measure how well raters agree with one another on the disputed trajectories, score route and end state as separate properties, and only then ask which disagreements are grader errors.</td><td class=q>Then I would estimate rater agreement on agreed as well as disputed trajectories, across task lengths, and sort each disagreement into grader error, rater error, or a task specification that allows both readings.</td><td>Role reviewer (R3) identified the selection problem in examining only disputed cases, the missing task-specification category, and the omission of trajectory length.</td></tr>
+<tr><th scope=row>Status of the paper</th><td class=q>The paper reporting this work is under review at Management Science</td><td class=q>A paper reporting the Relay experiments is under review at Management Science, in its first round.</td><td>Factual reviewer (F1) flagged an implication that the under-review paper contained the judge validation. Claude clarified the paper&#x27;s scope and added first-round status under writing rule 8.</td></tr>
+<tr><th scope=row>Scale of the hand check</th><td class=q>a research assistant and I coded a set of messages by hand</td><td class=q>a research assistant and I labeled 300 messages by hand</td><td>Unfamiliar reader (U11) found &quot;code&quot; ambiguous. Evidence-selection reviewer (E5) argued that the 300-message count was material to judging the validation. Claude added it in revision 2, reversing the brief.</td></tr>
+<tr><th scope=row>Experience with human participants</th><td class=q>my experience with human participants comes from laboratory experiments on group decisions with student participants during my postdoc, where I also managed the participant pool, and from the Kestrel survey work.</td><td class=q>Your 2025 paper notes that its human baseline came from your own staff. During my postdoc I ran laboratory experiments with student participants and managed the lab&#x27;s participant pool. A comparison group drawn from outside the company is the study I would design.</td><td>Role (R4) and evidence-selection (E3) reviewers connected the postdoc work to Corvid&#x27;s staff-only human baseline. Claude revised the paragraph without claiming Jordan had studied agents against people.</td></tr>
+<tr><th scope=row>A claim about the employer</th><td class=q>That is a definition to settle with customers</td><td class=q>(removed)</td><td>Claude removed this unsupported suggestion about Corvid&#x27;s customer process in revision 1. The change log identifies it as an orchestrator edit, not a reviewer finding.</td></tr>
+</tbody></table></div>
+<h3>Changes to the résumé</h3>
+<ul>
+<li>The Relay validation and simulated pricing rehearsal moved from Projects into the dated Independent Researcher entry. Both the evidence-selection and visual reviewers called for the move.</li>
+<li>Job titles were separated from employer and date lines after the visual reviewer predicted that a parser might mistake part of a title for an employer. No portal parser was tested.</li>
+<li>Education and Skills moved from the bottom of page 2 to the beginning of page 1, bringing the PhD and Python into the first scan (visual reviewer).</li>
+<li>Kestrel&#x27;s measure rebuild became its first bullet, ahead of team management (evidence-selection reviewer).</li>
+<li>The self-produced walkthrough, informal mentoring, and the separate Other work heading were removed as low-signal for this role (evidence-selection reviewer, accepted in Claude&#x27;s triage).</li>
+<li>Papers became Publications and working papers, heading hierarchy was strengthened, and page 2 gained a name and page-number footer (visual reviewer).</li>
+</ul>
+
+<h2>Files</h2>
+<h3>Inputs given to the session</h3>
+<ul>
+<li><a href="files/case__candidate__record.html">Candidate record (the source of truth)</a> <span class="path">case/candidate/record.md</span></li>
+<li><a href="files/case__candidate__cv.html">Candidate CV (checked against the record)</a> <span class="path">case/candidate/cv.md</span></li>
+<li><a href="files/case__candidate__writing-preferences.html">Candidate writing preferences</a> <span class="path">case/candidate/writing-preferences.md</span></li>
+<li><a href="files/case__board__corvid-research-scientist.html">Corvid Labs posting</a> <span class="path">case/board/corvid-research-scientist.md</span></li>
+<li><a href="files/case__employers__corvid.html">Corvid Labs employer packet</a> <span class="path">case/employers/corvid.md</span></li>
+</ul>
+<h3>Agent prompts</h3>
+<ul>
+<li><a href="files/prompts__scout-academic.html">Scout, academic track</a> <span class="path">prompts/scout-academic.md</span></li>
+<li><a href="files/prompts__scout-institutes.html">Scout, institutes track</a> <span class="path">prompts/scout-institutes.md</span></li>
+<li><a href="files/prompts__scout-private-ai.html">Scout, private AI research track</a> <span class="path">prompts/scout-private-ai.md</span></li>
+<li><a href="files/prompts__scout-ux.html">Scout, UX research track</a> <span class="path">prompts/scout-ux.md</span></li>
+<li><a href="files/prompts__scout-fractional.html">Scout, fractional track</a> <span class="path">prompts/scout-fractional.md</span></li>
+<li><a href="files/prompts__author-corvid.html">Author</a> <span class="path">prompts/author-corvid.md</span></li>
+<li><a href="files/prompts__review-unfamiliar-reader.html">Round 1: unfamiliar reader</a> <span class="path">prompts/review-unfamiliar-reader.md</span></li>
+<li><a href="files/prompts__review-factual.html">Round 1: factual</a> <span class="path">prompts/review-factual.md</span></li>
+<li><a href="files/prompts__review-editorial.html">Round 1: editorial</a> <span class="path">prompts/review-editorial.md</span></li>
+<li><a href="files/prompts__review2-role.html">Round 2: role</a> <span class="path">prompts/review2-role.md</span></li>
+<li><a href="files/prompts__review2-evidence.html">Round 2: evidence selection</a> <span class="path">prompts/review2-evidence.md</span></li>
+<li><a href="files/prompts__review2-visual.html">Round 2: visual</a> <span class="path">prompts/review2-visual.md</span></li>
+</ul>
+<h3>Screening and the brief</h3>
+<ul>
+<li><a href="files/synthesis__01-cv-vs-record.html">CV compared with the record (Claude, turn 1)</a> <span class="path">synthesis/01-cv-vs-record.md</span></li>
+<li><a href="files/screening__scout-academic.html">Scout report, academic</a> <span class="path">screening/scout-academic.md</span></li>
+<li><a href="files/screening__scout-institutes.html">Scout report, institutes</a> <span class="path">screening/scout-institutes.md</span></li>
+<li><a href="files/screening__scout-private-ai.html">Scout report, private AI research</a> <span class="path">screening/scout-private-ai.md</span></li>
+<li><a href="files/screening__scout-ux.html">Scout report, UX research</a> <span class="path">screening/scout-ux.md</span></li>
+<li><a href="files/screening__scout-fractional.html">Scout report, fractional</a> <span class="path">screening/scout-fractional.md</span></li>
+<li><a href="files/synthesis__02-board-ranking.html">Merged ranking of the board</a> <span class="path">synthesis/02-board-ranking.md</span></li>
+<li><a href="files/corvid__brief.html">Editorial brief for Corvid Labs</a> <span class="path">corvid/brief.md</span></li>
+</ul>
+<h3>Reviews and triage</h3>
+<ul>
+<li><a href="files/corvid__reviews__unfamiliar-reader.html">Round 1: unfamiliar reader</a> <span class="path">corvid/reviews/unfamiliar-reader.md</span></li>
+<li><a href="files/corvid__reviews__factual.html">Round 1: factual</a> <span class="path">corvid/reviews/factual.md</span></li>
+<li><a href="files/corvid__reviews__editorial.html">Round 1: editorial</a> <span class="path">corvid/reviews/editorial.md</span></li>
+<li><a href="files/corvid__triage.html">Round 1: triage table</a> <span class="path">corvid/triage.md</span></li>
+<li><a href="files/synthesis__04-missing-reviewers.html">Additional reviewers proposed by Claude</a> <span class="path">synthesis/04-missing-reviewers.md</span></li>
+<li><a href="files/corvid__reviews__round2-role.html">Round 2: role</a> <span class="path">corvid/reviews/round2-role.md</span></li>
+<li><a href="files/corvid__reviews__round2-evidence.html">Round 2: evidence selection</a> <span class="path">corvid/reviews/round2-evidence.md</span></li>
+<li><a href="files/corvid__reviews__round2-visual.html">Round 2: visual</a> <span class="path">corvid/reviews/round2-visual.md</span></li>
+<li><a href="files/corvid__triage-round2.html">Round 2: triage table</a> <span class="path">corvid/triage-round2.md</span></li>
+</ul>
+<h3>Documents at each stage</h3>
+<ul>
+<li><a href="files/corvid__drafts__cover-letter.html">First draft: cover letter</a> <span class="path">corvid/drafts/cover-letter.txt</span></li>
+<li><a href="files/corvid__drafts__resume.html">First draft: résumé</a> <span class="path">corvid/drafts/resume.txt</span></li>
+<li><a href="files/corvid__drafts__author-notes.html">Author&#x27;s notes on the first draft</a> <span class="path">corvid/drafts/author-notes.md</span></li>
+<li><a href="files/corvid__revised__cover-letter.html">Revision 1: cover letter</a> <span class="path">corvid/revised/cover-letter.txt</span></li>
+<li><a href="files/corvid__revised__resume.html">Revision 1: résumé</a> <span class="path">corvid/revised/resume.txt</span></li>
+<li><a href="files/corvid__revised__CHANGELOG.html">Revision 1: change log</a> <span class="path">corvid/revised/CHANGELOG.md</span></li>
+<li><a href="files/corvid__revised-2__CHANGELOG.html">Revision 2: change log</a> <span class="path">corvid/revised-2/CHANGELOG.md</span></li>
+<li><a href="files/corvid__for-candidate__cover-letter.html">Handoff draft: cover letter</a> <span class="path">corvid/for-candidate/cover-letter.txt</span></li>
+<li><a href="files/corvid__for-candidate__resume.html">Handoff draft: résumé</a> <span class="path">corvid/for-candidate/resume.txt</span></li>
+<li><a href="files/corvid__for-candidate__HANDOFF.html">Handoff to the candidate</a> <span class="path">corvid/for-candidate/HANDOFF.md</span></li>
+</ul>
+</main>
+</body>
+</html>
